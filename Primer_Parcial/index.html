@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABM de Personas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Formulario Lista</h1>
+  </header>
+
+  <main class="container mt-3">
+    <!-- FORMULARIO LISTA -->
+    <section id="form-lista">
+      <table class="table table-bordered text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Fecha Nac.</th>
+            <th>DNI</th>
+            <th>País Origen</th>
+            <th>Modificar</th>
+            <th>Eliminar</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-personas"></tbody>
+      </table>
+      <button id="btn-agregar" class="btn btn-primary">Agregar Elemento</button>
+    </section>
+
+    <!-- FORMULARIO ABM -->
+    <section id="form-abm" class="d-none">
+      <h2 id="titulo-abm">Alta</h2>
+      <form id="form-persona" class="p-3 border rounded bg-light">
+        <div class="mb-2">
+          <label>ID:</label>
+          <input type="number" id="id" class="form-control" disabled>
+        </div>
+        <div class="mb-2">
+          <label>Nombre:</label>
+          <input type="text" id="nombre" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label>Apellido:</label>
+          <input type="text" id="apellido" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label>Fecha Nacimiento (AAAAMMDD):</label>
+          <input type="number" id="fechaNacimiento" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label>Tipo:</label>
+          <select id="tipo" class="form-select">
+            <option value="ciudadano">Ciudadano</option>
+            <option value="extranjero">Extranjero</option>
+          </select>
+        </div>
+        <div id="extraCampos"></div>
+        <button type="button" id="btn-aceptar" class="btn btn-success">Aceptar</button>
+        <button type="button" id="btn-cancelar" class="btn btn-secondary">Cancelar</button>
+      </form>
+    </section>
+
+    <!-- SPINNER -->
+    <div id="spinner" class="spinner-overlay d-none">
+      <div class="spinner-border text-light" role="status"></div>
+    </div>
+  </main>
+
+  <script src="persona.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
